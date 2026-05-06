@@ -905,7 +905,7 @@ def run_sync_from_jobs(
                     # Resolve lock UUID from group_locks integer id before querying access_codes
                     gl_row = conn.execute(
                         "SELECT lock_id FROM group_locks WHERE id = ?",
-                        (target_device_id,),
+                        (job["target_lock_id"],),
                     ).fetchone()
                     if not gl_row:
                         raise Exception(f"group_locks id {target_device_id} not found")
@@ -1266,7 +1266,7 @@ def _scheduler_run_sync_jobs(group_id: int, dry_run: bool = False) -> dict:
                         # Resolve lock UUID from group_locks integer id before querying access_codes
                         gl_row = conn.execute(
                             "SELECT lock_id FROM group_locks WHERE id = ?",
-                            (target_device_id,),
+                            (job["target_lock_id"],),
                         ).fetchone()
                         if not gl_row:
                             raise Exception(f"group_locks id {target_device_id} not found")
