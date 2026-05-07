@@ -196,7 +196,7 @@ def migrate_sync_schema() -> None:
                 source_lock_id      TEXT,
                 job_group           TEXT,
                 sequence            INTEGER NOT NULL DEFAULT 0,
-                error               TEXT,
+                error_message    TEXT,
                 created_at          TEXT NOT NULL DEFAULT (datetime('now')),
                 updated_at          TEXT NOT NULL DEFAULT (datetime('now'))
             )
