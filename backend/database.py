@@ -189,16 +189,17 @@ def migrate_sync_schema() -> None:
                 id                  INTEGER PRIMARY KEY AUTOINCREMENT,
                 group_id            INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
                 access_code_id      INTEGER REFERENCES access_codes(id) ON DELETE SET NULL,
-                code_name          TEXT,
+                code_name           TEXT,
                 action              TEXT NOT NULL,
                 state               TEXT NOT NULL DEFAULT 'pending',
                 target_lock_id      INTEGER,
                 source_lock_id      TEXT,
                 job_group           TEXT,
                 sequence            INTEGER NOT NULL DEFAULT 0,
-                error_message    TEXT,
+                error_message       TEXT,
                 created_at          TEXT NOT NULL DEFAULT (datetime('now')),
-                updated_at          TEXT NOT NULL DEFAULT (datetime('now'))
+                updated_at          TEXT NOT NULL DEFAULT (datetime('now')),
+                completed_at        TEXT
             )
         """)
 
